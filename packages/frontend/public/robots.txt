@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://efrogs.alainnicolas.fr/sitemap.xml
+Sitemap: https://alainnicolas.fr/efrogs/sitemap.xml
