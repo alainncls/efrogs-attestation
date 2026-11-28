@@ -8,7 +8,7 @@ This project enables eFrogs NFT holders on Linea to create ownership attestation
 the [Verax Attestation Registry](https://www.ver.ax/). Initially developed during the Linea/eFrogs hackathon in April
 2024 (2nd place), it is now available on Linea Mainnet.
 
-🌐 Demo: [efrogs.alainnicolas.fr](https://efrogs.alainnicolas.fr)
+🌐 Demo: [alainnicolas.fr/efrogs](https://alainnicolas.fr/efrogs/)
 
 ## 📁 Project Structure
 
