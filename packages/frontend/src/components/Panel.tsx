@@ -43,8 +43,14 @@ function Panel({
             srcSet={`${import.meta.env.BASE_URL}signage.webp`}
             type="image/webp"
           />
-          <source media="(min-width: 992px)" srcSet={`${import.meta.env.BASE_URL}signage.png`} />
-          <source srcSet={`${import.meta.env.BASE_URL}signage-phone.webp`} type="image/webp" />
+          <source
+            media="(min-width: 992px)"
+            srcSet={`${import.meta.env.BASE_URL}signage.png`}
+          />
+          <source
+            srcSet={`${import.meta.env.BASE_URL}signage-phone.webp`}
+            type="image/webp"
+          />
           <img
             className="signage-image"
             src={`${import.meta.env.BASE_URL}signage-phone.png`}
