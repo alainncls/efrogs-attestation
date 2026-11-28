@@ -15,7 +15,7 @@ ReactDOM.createRoot(rootElement).render(
   </React.StrictMode>,
 );
 
-if (import.meta.env.PROD) {
+if (import.meta.env.PROD && location.hostname !== 'alainnicolas.fr') {
   void import('./insights.ts').then(({ scheduleInsights }) => {
     scheduleInsights();
   });
