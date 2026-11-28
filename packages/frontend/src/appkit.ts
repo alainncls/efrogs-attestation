@@ -6,8 +6,8 @@ import type { AppKit } from '@reown/appkit/react';
 const metadata = {
   name: 'eFrogs Attestation',
   description: 'Issue attestation of eFrogs ownership',
-  url: 'https://efrogs.alainnicolas.fr/',
-  icons: ['https://efrogs.alainnicolas.fr/favicon.jpg'],
+  url: 'https://alainnicolas.fr/efrogs/',
+  icons: ['https://alainnicolas.fr/efrogs/favicon.jpg'],
 };
 
 let appKitInitialization: Promise<AppKit> | undefined;
