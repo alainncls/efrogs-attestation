@@ -1,6 +1,6 @@
 const INSIGHTS_PROJECT_ID = 'efYR8w1YGDl3cflb';
 const INSIGHTS_SCRIPT_ID = 'insights-script';
-const INSIGHTS_SCRIPT_SRC = '/js/insights-js.umd.min.js';
+const INSIGHTS_SCRIPT_SRC = `${import.meta.env.BASE_URL}js/insights-js.umd.min.js`;
 
 declare global {
   interface Window {

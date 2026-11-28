@@ -40,14 +40,20 @@ function Panel({
         <picture className="signage-art" aria-hidden="true">
           <source
             media="(min-width: 992px)"
-            srcSet="/signage.webp"
+            srcSet={`${import.meta.env.BASE_URL}signage.webp`}
             type="image/webp"
           />
-          <source media="(min-width: 992px)" srcSet="/signage.png" />
-          <source srcSet="/signage-phone.webp" type="image/webp" />
+          <source
+            media="(min-width: 992px)"
+            srcSet={`${import.meta.env.BASE_URL}signage.png`}
+          />
+          <source
+            srcSet={`${import.meta.env.BASE_URL}signage-phone.webp`}
+            type="image/webp"
+          />
           <img
             className="signage-image"
-            src="/signage-phone.png"
+            src={`${import.meta.env.BASE_URL}signage-phone.png`}
             alt=""
             width="300"
             height="419"
