@@ -2,10 +2,14 @@ body {
   font-family: 'Jersey 10', sans-serif;
   margin: 0;
   padding: 0;
-  background-image: image-set(
-    url('/background-960.webp') type('image/webp'),
-    url('/background.jpg') type('image/jpeg')
-  );
+  /* 32px preview of the backdrop, shown until the full image arrives */
+  --backdrop-placeholder: url('data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAADQBQCdASogABIAPtFUoUuoJKMhsAgBABoJbACdMuFYAArvGjOArl2B8zAVwFXfzErL1JMXdKHwAP70kI2LB5ZZdiJK2keWE9ULCAe1tXeFl5icS0hhLmNb7B60BYR2s3NUu6ixwMoaBLcr9SJ1ER4TFSVGQRL/njzD2ExHVOXbf23q7fypL35+ZtWx6xl2i15nToYVNklvEnTQudPXtUlIajg5ikMcofHgZQ8YDq3ftbjTIK6bsUehGdf4PbegBzk1i4GwdAd9n7dxHq8AAA==');
+  background-image:
+    image-set(
+      url('/background-960.webp') type('image/webp'),
+      url('/background.jpg') type('image/jpeg')
+    ),
+    var(--backdrop-placeholder);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -115,10 +119,12 @@ body {
 
 @media (min-width: 992px) {
   body {
-    background-image: image-set(
-      url('/background-1920.webp') type('image/webp'),
-      url('/background.jpg') type('image/jpeg')
-    );
+    background-image:
+      image-set(
+        url('/background-1920.webp') type('image/webp'),
+        url('/background.jpg') type('image/jpeg')
+      ),
+      var(--backdrop-placeholder);
   }
 }
 
