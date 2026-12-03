@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   base: './',
+  // Vite forces `/` for SSR builds; the prerendered HTML must use the client's relative base.
+  define: isSsrBuild ? { 'import.meta.env.BASE_URL': '"./"' } : {},
   plugins: [react()],
-});
+}));

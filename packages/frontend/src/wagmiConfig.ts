@@ -25,6 +25,8 @@ export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [
 export const wagmiAdapter = new EvmWagmiAdapter({
   networks,
   projectId,
+  // Restore the stored connection after hydration, so the first render matches the prerendered HTML.
+  ssr: true,
   transports: {
     [linea.id]: http(`https://linea-mainnet.infura.io/v3/${infuraApiKey}`, {
       timeout: 10_000,
