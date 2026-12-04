@@ -38,4 +38,8 @@ jobs:
         run: pnpm --filter efrogs-attestation-frontend exec playwright install --only-shell chromium
 
       - name: Validate
+        env:
+          # The build prerenders the app, which loads the wallet config.
+          VITE_WALLETCONNECT_PROJECT_ID: placeholder
+          VITE_INFURA_API_KEY: placeholder
         run: pnpm format && pnpm lint && pnpm typecheck && pnpm test && pnpm --filter efrogs-attestation-frontend build

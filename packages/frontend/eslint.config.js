@@ -20,7 +20,7 @@ export default defineConfig(
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['*.config.{ts,js}', 'e2e/**/*.spec.ts'],
+    files: ['*.config.{ts,js}', 'prerender.ts', 'e2e/**/*.spec.ts'],
     languageOptions: { globals: globals.node },
   },
   prettier,
