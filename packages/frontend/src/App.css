@@ -121,6 +121,18 @@ body {
   body {
     background-image:
       image-set(
+        url('/background-1280.webp') type('image/webp'),
+        url('/background.jpg') type('image/jpeg')
+      ),
+      var(--backdrop-placeholder);
+  }
+}
+
+/* Same conditions as the preloads in index.html */
+@media (min-width: 1441px), (min-width: 992px) and (min-resolution: 1.5dppx) {
+  body {
+    background-image:
+      image-set(
         url('/background-1920.webp') type('image/webp'),
         url('/background.jpg') type('image/jpeg')
       ),
