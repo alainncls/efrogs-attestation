@@ -5,7 +5,7 @@
   justify-content: center;
   align-items: center;
   max-width: 100%;
-  transform: translate(0, -40%);
+  transform: translateY(-56px);
 }
 
 .signage {
@@ -138,12 +138,14 @@
 @media (min-width: 992px) {
   .panel {
     flex-direction: column;
-    transform: translate(0, -30%);
+    transform: translateY(-72px);
   }
 
   .signage {
     width: min(551px, 80vw);
-    height: 770px;
+    height: min(770px, 62svh);
+    aspect-ratio: 551 / 770;
+    width: auto;
     transform: translate(0, 0);
   }
 
@@ -152,7 +154,7 @@
   }
 
   .panel-title {
-    font-size: 76px;
+    font-size: clamp(42px, 7svh, 76px);
   }
 
   .panel-status {

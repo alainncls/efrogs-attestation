@@ -16,6 +16,7 @@
     "e2e/**/*.spec.ts",
     "e2e/testState.ts",
     "eslint.config.js",
-    "prerender.ts"
+    "prerender.ts",
+    "netlify/edge-functions/*.ts"
   ]
 }

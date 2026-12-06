@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useRef, useState } from 'react';
 import './App.css';
-import { useConnection, useReadContract } from 'wagmi';
+import { useConfig, useConnection, useReadContract } from 'wagmi';
 import type { Address, Hex } from 'viem';
 import Panel from './components/Panel.tsx';
 import {
@@ -24,9 +24,9 @@ import {
 } from './utils/attestationReceipt.ts';
 import { encodeEfrogsAttestationData } from './utils/attestationPayload.ts';
 import { linea, lineaSepolia } from 'wagmi/chains';
+import About from './components/About.tsx';
 import Footer from './components/Footer.tsx';
 import Header from './components/Header.tsx';
-import { wagmiAdapter } from './wagmiConfig.ts';
 import {
   canIssueAttestation,
   getOwnershipStatus,
@@ -55,12 +55,15 @@ const getPortalAddress = (chainId: number): Address | undefined => {
   return undefined;
 };
 
-const getLineaReceiptClient = (chainId: number) => {
+const getLineaReceiptClient = (
+  config: ReturnType<typeof useConfig>,
+  chainId: number,
+) => {
   if (chainId === linea.id) {
-    return wagmiAdapter.wagmiConfig.getClient({ chainId: linea.id });
+    return config.getClient({ chainId: linea.id });
   }
   if (chainId === lineaSepolia.id) {
-    return wagmiAdapter.wagmiConfig.getClient({ chainId: lineaSepolia.id });
+    return config.getClient({ chainId: lineaSepolia.id });
   }
   return undefined;
 };
@@ -73,6 +76,7 @@ function App() {
   const panelTriggerRef = useRef<HTMLButtonElement>(null);
   const mainRef = useRef<HTMLElement>(null);
 
+  const config = useConfig();
   const { address, chainId, isConnected } = useConnection();
 
   const isValidChain = isSupportedLineaChainId(chainId);
@@ -109,7 +113,7 @@ function App() {
       : undefined;
     const fee = TRANSACTION_VALUE;
     const receiptClient = isSupportedLineaChainId(originatingChainId)
-      ? getLineaReceiptClient(originatingChainId)
+      ? getLineaReceiptClient(config, originatingChainId)
       : undefined;
 
     if (
@@ -152,7 +156,7 @@ function App() {
         return;
       }
 
-      const { request } = await simulateContract(wagmiAdapter.wagmiConfig, {
+      const { request } = await simulateContract(config, {
         address: originatingPortalAddress,
         abi: EFROGS_PORTAL_ABI,
         functionName: 'attest',
@@ -161,10 +165,7 @@ function App() {
         chainId: originatingChainId,
         account: originatingAddress,
       });
-      const transactionHash = await writeContract(
-        wagmiAdapter.wagmiConfig,
-        request,
-      );
+      const transactionHash = await writeContract(config, request);
 
       setSubmission({
         chainId: originatingChainId,
@@ -202,7 +203,7 @@ function App() {
           : DEFAULT_ERROR_MESSAGE,
       );
     }
-  }, [address, balance, chainId]);
+  }, [address, balance, chainId, config]);
 
   const ownership = {
     address,
@@ -221,57 +222,51 @@ function App() {
   return (
     <>
       <Header />
-      <main
-        ref={mainRef}
-        tabIndex={-1}
-        className={'main-container'}
-        aria-describedby="application-description"
-      >
-        <p id="application-description" className="sr-only">
-          Create on-chain ownership attestations for eFrogs NFTs using Verax on
-          Linea.
-        </p>
-        {!isValidChain && isConnected ? (
-          <Suspense fallback={null}>
-            <ChainMismatchBanner />
-          </Suspense>
-        ) : null}
-        {chainId === lineaSepolia.id ? (
-          <Suspense fallback={null}>
-            <TestnetRibbon onNftMinted={refetchBalance} />
-          </Suspense>
-        ) : null}
-        <a
-          href="https://element.market/assets/linea/0x194395587d7b169e63eaf251e86b1892fa8f1960/645"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link"
-          aria-label="eFrog #645 on Element"
-        >
-          <div className="grooving-frog" aria-hidden="true"></div>
-        </a>
-        <Panel
-          title="Attest your eFrogs"
-          status={walletStatus}
-          disabled={disabled}
-          onClick={issueAttestation}
-          onRetry={balanceError ? refetchBalance : undefined}
-          triggerRef={panelTriggerRef}
-        />
-        {isModalOpen && submission ? (
-          <Suspense fallback={null}>
-            <DetailsModal
-              attestationId={attestationId}
-              chainId={submission.chainId}
-              txHash={submission.txHash}
-              isOpen={isModalOpen}
-              onClose={closeModal}
-              message={message}
-              returnFocusRef={panelTriggerRef}
-              fallbackFocusRef={mainRef}
-            />
-          </Suspense>
-        ) : null}
+      <main ref={mainRef} tabIndex={-1}>
+        <div className="main-container">
+          {!isValidChain && isConnected ? (
+            <Suspense fallback={null}>
+              <ChainMismatchBanner />
+            </Suspense>
+          ) : null}
+          {chainId === lineaSepolia.id ? (
+            <Suspense fallback={null}>
+              <TestnetRibbon onNftMinted={refetchBalance} />
+            </Suspense>
+          ) : null}
+          <a
+            href="https://element.market/assets/linea/0x194395587d7b169e63eaf251e86b1892fa8f1960/645"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link"
+            aria-label="eFrog #645 on Element"
+          >
+            <div className="grooving-frog" aria-hidden="true"></div>
+          </a>
+          <Panel
+            title="Attest your eFrogs"
+            status={walletStatus}
+            disabled={disabled}
+            onClick={issueAttestation}
+            onRetry={balanceError ? refetchBalance : undefined}
+            triggerRef={panelTriggerRef}
+          />
+          {isModalOpen && submission ? (
+            <Suspense fallback={null}>
+              <DetailsModal
+                attestationId={attestationId}
+                chainId={submission.chainId}
+                txHash={submission.txHash}
+                isOpen={isModalOpen}
+                onClose={closeModal}
+                message={message}
+                returnFocusRef={panelTriggerRef}
+                fallbackFocusRef={mainRef}
+              />
+            </Suspense>
+          ) : null}
+        </div>
+        <About />
       </main>
       <Footer />
     </>

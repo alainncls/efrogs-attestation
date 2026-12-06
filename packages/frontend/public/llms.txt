@@ -2,6 +2,15 @@
 
 eFrogs Attestation is a Web3 application for creating on-chain ownership attestations for eFrogs NFTs on Linea using the Verax Attestation Registry.
 
+The app reads the connected wallet's eFrogs balance and lets eligible holders sign
+one `attest` transaction. The record is valid for 30 days and costs 0.0001 ETH
+plus gas. It records ownership at issuance, not after future transfers.
+
+Supported networks: Linea mainnet and Linea Sepolia (test only).
+
+- Linea eFrogs NFT contract: `0x194395587d7b169e63eaf251e86b1892fa8f1960`
+- Linea Verax portal: `0x5f47bCeB43B8114cf85d3Ac50e9850164dE2984e`
+
 - [Website](https://alainnicolas.fr/efrogs/)
 - [Source code](https://github.com/alainncls/efrogs-attestation)
 - [Verax portal](https://explorer.ver.ax/linea/portals/0x5f47bCeB43B8114cf85d3Ac50e9850164dE2984e)
