@@ -3,3 +3,7 @@
   # pnpm-lock.yaml. Do not skip Git-triggered builds by looking only at this
   # package directory.
   ignore = "false"
+
+[[edge_functions]]
+  function = "origin-guard"
+  path = "/*"

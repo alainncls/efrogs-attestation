@@ -2,24 +2,7 @@ body {
   font-family: 'Jersey 10', sans-serif;
   margin: 0;
   padding: 0;
-  /* 32px preview of the backdrop, shown until the full image arrives */
-  --backdrop-placeholder: url('data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAADQBQCdASogABIAPtFUoUuoJKMhsAgBABoJbACdMuFYAArvGjOArl2B8zAVwFXfzErL1JMXdKHwAP70kI2LB5ZZdiJK2keWE9ULCAe1tXeFl5icS0hhLmNb7B60BYR2s3NUu6ixwMoaBLcr9SJ1ER4TFSVGQRL/njzD2ExHVOXbf23q7fypL35+ZtWx6xl2i15nToYVNklvEnTQudPXtUlIajg5ikMcofHgZQ8YDq3ftbjTIK6bsUehGdf4PbegBzk1i4GwdAd9n7dxHq8AAA==');
-  background-image:
-    image-set(
-      url('/background-960.webp') type('image/webp'),
-      url('/background.jpg') type('image/jpeg')
-    ),
-    var(--backdrop-placeholder);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  height: 100vh;
-  min-width: 0;
-  max-width: 100vw;
-  overflow-x: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background: #102018;
 }
 
 #root {
@@ -75,7 +58,16 @@ body {
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
-  flex-grow: 1;
+  position: relative;
+  overflow: clip;
+  min-height: max(100svh, 520px);
+  /* 32px preview of the backdrop, shown until the full image arrives */
+  --backdrop-placeholder: url('data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAADQBQCdASogABIAPtFUoUuoJKMhsAgBABoJbACdMuFYAArvGjOArl2B8zAVwFXfzErL1JMXdKHwAP70kI2LB5ZZdiJK2keWE9ULCAe1tXeFl5icS0hhLmNb7B60BYR2s3NUu6ixwMoaBLcr9SJ1ER4TFSVGQRL/njzD2ExHVOXbf23q7fypL35+ZtWx6xl2i15nToYVNklvEnTQudPXtUlIajg5ikMcofHgZQ8YDq3ftbjTIK6bsUehGdf4PbegBzk1i4GwdAd9n7dxHq8AAA==');
+  background-image: url('/background-960.webp'), var(--backdrop-placeholder);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
   width: 100%;
   min-width: 0;
   padding-inline: 1rem;
@@ -86,24 +78,9 @@ body {
   overflow-wrap: anywhere;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .grooving-frog {
   position: absolute;
-  background-image: image-set(
-    url('/grooving_frog.webp') type('image/webp'),
-    url('/grooving_frog.gif') type('image/gif')
-  );
+  background-image: url('/grooving_frog.webp');
   background-size: 100% auto;
   background-repeat: no-repeat;
   top: 50%;
@@ -118,25 +95,15 @@ body {
 }
 
 @media (min-width: 992px) {
-  body {
-    background-image:
-      image-set(
-        url('/background-1280.webp') type('image/webp'),
-        url('/background.jpg') type('image/jpeg')
-      ),
-      var(--backdrop-placeholder);
+  .main-container {
+    background-image: url('/background-1280.webp'), var(--backdrop-placeholder);
   }
 }
 
 /* Same conditions as the preloads in index.html */
 @media (min-width: 1441px), (min-width: 992px) and (min-resolution: 1.5dppx) {
-  body {
-    background-image:
-      image-set(
-        url('/background-1920.webp') type('image/webp'),
-        url('/background.jpg') type('image/jpeg')
-      ),
-      var(--backdrop-placeholder);
+  .main-container {
+    background-image: url('/background-1920.webp'), var(--backdrop-placeholder);
   }
 }
 
@@ -156,4 +123,32 @@ body {
   .grooving-frog {
     transform: translate(180px, 300px);
   }
+}
+
+.about {
+  max-width: 64ch;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  color: var(--cream);
+  font:
+    1rem/1.6 system-ui,
+    sans-serif;
+}
+
+.about h2 {
+  font:
+    2rem/1.1 'Jersey 10',
+    sans-serif;
+}
+
+.about dt {
+  font-weight: 700;
+}
+
+.about dd {
+  margin: 0 0 1rem;
+}
+
+.about a {
+  color: inherit;
 }

@@ -9,7 +9,7 @@ function Footer() {
     <footer className="footer">
       <a
         href="https://github.com/alainncls/efrogs-attestation"
-        rel="nofollow noopener noreferrer"
+        rel="me noopener noreferrer"
         target="_blank"
         aria-label="Source on GitHub"
       >
@@ -17,7 +17,7 @@ function Footer() {
       </a>
       <a
         href="https://x.com/Alain_Ncls"
-        rel="nofollow noopener noreferrer"
+        rel="me noopener noreferrer"
         target="_blank"
         aria-label="@Alain_Ncls on X"
       >
@@ -31,6 +31,17 @@ function Footer() {
       >
         <img src={LogoVerax} alt="" aria-hidden="true" />
       </a>
+      <nav aria-label="Related projects" className="footer-links">
+        <a href="https://alainnicolas.fr/en/projects/efrogs-attestation/">
+          About this project
+        </a>
+        <a href="https://alainnicolas.fr/en/blog/attest-nfts-efrogs-linea-verax/">
+          How it was built
+        </a>
+        <a href="https://alainnicolas.fr/en/">Alain Nicolas</a>
+        <a href="https://alainnicolas.fr/discord/">Discord Attestation</a>
+        <a href="https://alainnicolas.fr/effortprint/">Effortprint</a>
+      </nav>
     </footer>
   );
 }

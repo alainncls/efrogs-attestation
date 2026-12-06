@@ -9,6 +9,7 @@ import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Address, Hex } from 'viem';
 import { linea, lineaSepolia } from 'wagmi/chains';
+import type * as Wagmi from 'wagmi';
 import App from './App.tsx';
 import {
   EFROGS_CONTRACT,
@@ -73,7 +74,14 @@ const harness = vi.hoisted(() => {
   };
 });
 
-vi.mock('wagmi', () => ({
+const walletConfig = {
+  getClient: (parameters?: { chainId?: number }) =>
+    harness.getClient(parameters),
+};
+
+vi.mock('wagmi', async (importOriginal) => ({
+  ...(await importOriginal<typeof Wagmi>()),
+  useConfig: () => walletConfig,
   useConnection: () => ({
     address: harness.wallet.address,
     chainId: harness.wallet.chainId,
@@ -107,17 +115,6 @@ vi.mock('viem/actions', () => ({
 vi.mock('@wagmi/core', () => ({
   simulateContract: harness.simulateContract,
   writeContract: harness.writeContract,
-}));
-
-vi.mock('./wagmiConfig.ts', () => ({
-  projectId: 'placeholder',
-  networks: [{ id: 59144 }, { id: 59141 }, { id: 1 }],
-  wagmiAdapter: {
-    wagmiConfig: {
-      getClient: (parameters?: { chainId?: number }) =>
-        harness.getClient(parameters),
-    },
-  },
 }));
 
 function deferred<T>() {

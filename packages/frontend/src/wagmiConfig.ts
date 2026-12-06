@@ -1,6 +1,5 @@
 import { linea, lineaSepolia, mainnet } from 'wagmi/chains';
-import type { AppKitNetwork } from '@reown/appkit/networks';
-import { EvmWagmiAdapter } from './evmWagmiAdapter.ts';
+import { createConfig, createStorage } from 'wagmi';
 import { http } from 'viem';
 
 const walletConnectProjectId = import.meta.env.VITE_WALLETCONNECT_PROJECT_ID;
@@ -16,35 +15,38 @@ if (!infuraApiKey) {
 
 export const projectId = walletConnectProjectId;
 
-export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [
+export const networks: [typeof linea, typeof lineaSepolia, typeof mainnet] = [
   linea,
   lineaSepolia,
   mainnet,
 ];
 
-export const wagmiAdapter = new EvmWagmiAdapter({
-  networks,
-  projectId,
-  // Restore the stored connection after hydration, so the first render matches the prerendered HTML.
+export const transports = {
+  [linea.id]: http(`https://linea-mainnet.infura.io/v3/${infuraApiKey}`, {
+    timeout: 10_000,
+    retryCount: 3,
+    retryDelay: 1_000,
+  }),
+  [lineaSepolia.id]: http(
+    `https://linea-sepolia.infura.io/v3/${infuraApiKey}`,
+    {
+      timeout: 10_000,
+      retryCount: 3,
+      retryDelay: 1_000,
+    },
+  ),
+  [mainnet.id]: http(`https://mainnet.infura.io/v3/${infuraApiKey}`, {
+    timeout: 10_000,
+    retryCount: 3,
+    retryDelay: 1_000,
+  }),
+};
+
+export const initialWagmiConfig = createConfig({
+  chains: networks,
+  transports,
   ssr: true,
-  transports: {
-    [linea.id]: http(`https://linea-mainnet.infura.io/v3/${infuraApiKey}`, {
-      timeout: 10_000,
-      retryCount: 3,
-      retryDelay: 1_000,
-    }),
-    [lineaSepolia.id]: http(
-      `https://linea-sepolia.infura.io/v3/${infuraApiKey}`,
-      {
-        timeout: 10_000,
-        retryCount: 3,
-        retryDelay: 1_000,
-      },
-    ),
-    [mainnet.id]: http(`https://mainnet.infura.io/v3/${infuraApiKey}`, {
-      timeout: 10_000,
-      retryCount: 3,
-      retryDelay: 1_000,
-    }),
-  },
+  // This read-only config never touches the wallet session written by AppKit.
+  storage: createStorage({}),
+  multiInjectedProviderDiscovery: false,
 });
