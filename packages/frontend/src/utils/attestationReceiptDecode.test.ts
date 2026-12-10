@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import type { Hex } from 'viem';
 import { linea, lineaSepolia } from 'wagmi/chains';
 import {
   ATTESTATION_REGISTERED_EVENT_TOPIC,
@@ -9,7 +8,8 @@ import {
 import { extractAttestationIdFromReceipt } from './attestationReceiptDecode.ts';
 
 describe('deferred receipt decoding', () => {
-  const id = `0x${'ab'.repeat(32)}` as Hex;
+  const id =
+    '0xabababababababababababababababababababababababababababababababab';
   const topics = [ATTESTATION_REGISTERED_EVENT_TOPIC, id] as const;
 
   it('decodes an attestation from the originating Sepolia registry only', () => {
