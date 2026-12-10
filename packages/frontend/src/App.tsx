@@ -15,14 +15,12 @@ import {
 } from './utils/constants.ts';
 import {
   ATTESTATION_EVENT_MISSING_MESSAGE,
-  extractAttestationIdFromReceipt,
   isSupportedLineaChainId,
   RECEIPT_CLIENT_MISSING_MESSAGE,
   RECEIPT_REVERTED_MESSAGE,
   UNSUPPORTED_ORIGIN_CHAIN_MESSAGE,
   USER_REJECTED_MESSAGE,
 } from './utils/attestationReceipt.ts';
-import { encodeEfrogsAttestationData } from './utils/attestationPayload.ts';
 import { linea, lineaSepolia } from 'wagmi/chains';
 import About from './components/About.tsx';
 import Footer from './components/Footer.tsx';
@@ -126,18 +124,6 @@ function App() {
       return;
     }
 
-    const attestationPayload = {
-      schemaId: SCHEMA_ID,
-      expirationDate: BigInt(
-        Math.floor(Date.now() / 1000) + ATTESTATION_EXPIRATION_SECONDS,
-      ),
-      subject: originatingAddress,
-      attestationData: encodeEfrogsAttestationData(
-        originatingNftContract,
-        originatingBalance,
-      ),
-    } as const;
-
     setSubmission({ chainId: originatingChainId });
     setAttestationId(undefined);
     setMessage(undefined);
@@ -149,6 +135,20 @@ function App() {
     }
 
     try {
+      const { encodeEfrogsAttestationData } =
+        await import('./utils/attestationPayload.ts');
+      const attestationPayload = {
+        schemaId: SCHEMA_ID,
+        expirationDate: BigInt(
+          Math.floor(Date.now() / 1000) + ATTESTATION_EXPIRATION_SECONDS,
+        ),
+        subject: originatingAddress,
+        attestationData: encodeEfrogsAttestationData(
+          originatingNftContract,
+          originatingBalance,
+        ),
+      } as const;
+
       const { simulateContract, writeContract } = await import('@wagmi/core');
 
       if (!isSupportedLineaChainId(originatingChainId)) {
@@ -183,6 +183,8 @@ function App() {
         return;
       }
 
+      const { extractAttestationIdFromReceipt } =
+        await import('./utils/attestationReceiptDecode.ts');
       const registeredAttestationId = extractAttestationIdFromReceipt(
         originatingChainId,
         confirmed.logs,
