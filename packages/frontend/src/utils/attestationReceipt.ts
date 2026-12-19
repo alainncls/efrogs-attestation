@@ -1,4 +1,4 @@
-import { decodeEventLog, isAddressEqual, type Address, type Hex } from 'viem';
+import type { Address, Hex } from 'viem';
 import { linea, lineaSepolia } from 'wagmi/chains';
 
 /**
@@ -14,18 +14,6 @@ export const LINEA_SEPOLIA_ATTESTATION_REGISTRY_ADDRESS: Address =
 
 export const ATTESTATION_REGISTERED_EVENT_TOPIC: Hex =
   '0xfe10586889e06530420fe4a0d86aa4f7afc3c9dc84b0c77b731a9615496ef18a';
-
-const ATTESTATION_REGISTERED_EVENT = {
-  type: 'event',
-  name: 'AttestationRegistered',
-  inputs: [
-    {
-      name: 'attestationId',
-      type: 'bytes32',
-      indexed: true,
-    },
-  ],
-} as const;
 
 export const USER_REJECTED_MESSAGE = 'Rejected in wallet';
 export const RECEIPT_REVERTED_MESSAGE = 'Transaction reverted';
@@ -70,48 +58,5 @@ export const getAttestationExplorerUrl = (
   if (chainId === lineaSepolia.id) {
     return `https://explorer.ver.ax/linea-sepolia/attestations/${attestationId}`;
   }
-  return undefined;
-};
-
-interface ReceiptLog {
-  address: Address;
-  data?: Hex;
-  topics: readonly Hex[];
-}
-
-export const extractAttestationIdFromReceipt = (
-  chainId: number,
-  logs: readonly ReceiptLog[] | undefined,
-): Hex | undefined => {
-  const registryAddress = getAttestationRegistryAddress(chainId);
-  if (!registryAddress || !logs?.length) {
-    return undefined;
-  }
-
-  for (const log of logs) {
-    const topic0 = log.topics[0];
-    const topic1 = log.topics[1];
-    if (!topic0 || !topic1) {
-      continue;
-    }
-    if (!isAddressEqual(log.address, registryAddress)) {
-      continue;
-    }
-    if (topic0.toLowerCase() !== ATTESTATION_REGISTERED_EVENT_TOPIC) {
-      continue;
-    }
-
-    try {
-      const decoded = decodeEventLog({
-        abi: [ATTESTATION_REGISTERED_EVENT],
-        data: log.data ?? '0x',
-        topics: [topic0, topic1],
-      });
-      return decoded.args.attestationId;
-    } catch {
-      continue;
-    }
-  }
-
   return undefined;
 };
