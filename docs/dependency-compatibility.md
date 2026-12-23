@@ -153,3 +153,7 @@ passed. All 9 Solidity tests, repository security checks, 15 frontend/SDK/wallet
 tests and 12 desktop/mobile Playwright cases passed. Full and production audit
 both report zero vulnerabilities (786 / 377 dependencies). No budgets,
 advisories or test assertions were disabled. GitHub Actions were not triggered.
+
+## es-toolkit security override
+
+WalletConnect pins an affected es-toolkit version. The owner approved the 1.53.1 override despite the upstream exact pin; remove it when upstream adopts a patched version.
