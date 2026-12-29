@@ -11,32 +11,32 @@ allowBuilds:
 catalogs:
   eslint:
     '@eslint/js': 10.0.1
-    eslint: 10.16.0
+    eslint: 10.17.0
     eslint-config-prettier: 10.2.0
-    globals: 17.15.0
-    typescript-eslint: 8.75.0
+    globals: 17.15.1
+    typescript-eslint: 8.77.0
   eslint-react:
     eslint-plugin-react-hooks: 7.1.1
     eslint-plugin-react-refresh: 0.5.8
   hardhat:
-    '@nomicfoundation/hardhat-verify': 3.1.5
-    '@nomicfoundation/hardhat-viem': 3.1.0
-    hardhat: 3.24.0
+    '@nomicfoundation/hardhat-verify': 3.1.6
+    '@nomicfoundation/hardhat-viem': 3.1.1
+    hardhat: 3.25.0
     solhint: 6.2.5
   openzeppelin:
     '@openzeppelin/contracts': 5.6.1
     '@openzeppelin/contracts-upgradeable': 5.6.1
   prettier:
-    prettier: 3.10.2
+    prettier: 3.10.3
     prettier-plugin-solidity: 2.5.0
   react:
-    '@tanstack/react-query': 5.108.7
-    '@types/react': 19.3.3
+    '@tanstack/react-query': 5.108.9
+    '@types/react': 19.3.4
     '@types/react-dom': 19.3.0
     react: 19.3.1
     react-dom: 19.3.1
   typescript:
-    '@types/node': 24.19.4
+    '@types/node': 24.19.5
     # TS 7 (native) has no compiler API: `tsc` is TS 7, `typescript` stays TS 6 for typescript-eslint.
     '@typescript/native': npm:typescript@7.0.2
     typescript: npm:@typescript/typescript6@6.0.2
@@ -45,7 +45,7 @@ catalogs:
     '@verax-attestation-registry/verax-sdk': 5.4.0
   vite:
     '@vitejs/plugin-react': 6.3.1
-    vite: 8.4.2
+    vite: 8.4.5
   wagmi:
     '@reown/appkit': 2.0.0
     '@reown/appkit-adapter-wagmi': 2.0.0
@@ -53,7 +53,7 @@ catalogs:
     '@wagmi/core': 3.6.10
     wagmi: 3.7.12
   web3:
-    viem: 2.58.10
+    viem: 2.58.15
 
 minimumReleaseAge: 10080
 
