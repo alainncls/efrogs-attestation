@@ -55,7 +55,9 @@ export const initializeAppKit = () => {
         networks,
         projectId,
         transports,
-        ssr: true,
+        // This adapter is created in the browser after the wallet is requested.
+        // Enable discovery during initialization so AppKit sees EIP-6963 wallets.
+        ssr: false,
       });
       const appKit = createAppKit({
         adapters: [wagmiAdapter],
