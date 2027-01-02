@@ -45,7 +45,7 @@ packages/
 
 ## 📋 Prerequisites
 
-- **Node.js** >= 24.22.3 (see `.nvmrc`)
+- **Node.js** >= 24.24.0 (see `.nvmrc`)
 - **pnpm** >= 10
 
 ```bash
